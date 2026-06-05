@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Disease Prediction</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #56ccf2, #2f80ed);
+      color: white;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 30px;
+      display: inline-block;
+      width: 90%;
+      max-width: 600px;
+    }
+
+    select, input {
+      width: 80%;
+      padding: 10px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+    }
+
+    button {
+      padding: 10px 30px;
+      border: none;
+      border-radius: 10px;
+      background: #27ae60;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #2ecc71;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+  <script>
+    function showForm() {
+      const disease = document.getElementById("disease").value;
+      document.getElementById("diabetesForm").style.display =
+        disease === "diabetes" ? "block" : "none";
+      document.getElementById("heartForm").style.display =
+        disease === "heart" ? "block" : "none";
+    }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h1>Health Disease Prediction</h1>
+    <form action="/predict" method="post">
+      <label for="disease">Select Disease Type:</label><br />
+      <select id="disease" name="disease" onchange="showForm()" required>
+        <option value="">--Select--</option>
+        <option value="diabetes">Diabetes</option>
+        <option value="heart">Heart Disease</option>
+      </select>
+
+      <!-- Diabetes Form -->
+      <div id="diabetesForm" class="hidden">
+        <h3>Diabetes Details</h3>
+        <input type="number" name="Pregnancies" placeholder="Pregnancies" required /><br />
+        <input type="number" name="Glucose" placeholder="Glucose" required /><br />
+        <input type="number" name="BloodPressure" placeholder="Blood Pressure" required /><br />
+        <input type="number" name="SkinThickness" placeholder="Skin Thickness" required /><br />
+        <input type="number" name="Insulin" placeholder="Insulin" required /><br />
+        <input type="number" step="any" name="BMI" placeholder="BMI" required /><br />
+        <input type="number" step="any" name="DPF" placeholder="Diabetes Pedigree Function" required /><br />
+        <input type="number" name="Age" placeholder="Age" required /><br />
+      </div>
+
+      <!-- Heart Form -->
+      <div id="heartForm" class="hidden">
+        <h3>Heart Disease Details</h3>
+        <input type="number" name="Age" placeholder="Age" required /><br />
+        <select name="Sex" required>
+          <option value="">Select Sex</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select><br />
+        <input type="number" name="Cp" placeholder="Chest Pain Type (0–3)" required /><br />
+        <input type="number" name="Trestbps" placeholder="Resting BP" required /><br />
+        <input type="number" name="Chol" placeholder="Cholesterol" required /><br />
+        <select name="Fbs" required>
+          <option value="">Fasting Blood Sugar > 120 mg/dl?</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select><br />
+        <input type="number" name="Restecg" placeholder="Resting ECG (0–2)" required /><br />
+        <input type="number" name="Thalach" placeholder="Max Heart Rate" required /><br />
+        <select name="Exang" required>
+          <option value="">Exercise Induced Angina?</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select><br />
+        <input type="number" step="any" name="Oldpeak" placeholder="Oldpeak" required /><br />
+        <input type="number" name="Slope" placeholder="Slope (0–2)" required /><br />
+        <input type="number" name="Ca" placeholder="Major Vessels (0–3)" required /><br />
+        <input type="number" name="Thal" placeholder="Thal (0–3)" required /><br />
+      </div>
+
+      <br />
+      <button type="submit">Predict</button>
+    </form>
+
+    <h2>{{ prediction_text }}</h2>
+  </div>
+</body>
+</html>
